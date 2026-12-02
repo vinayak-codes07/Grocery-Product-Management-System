@@ -375,9 +375,3 @@ mvn test
 
 **vinayak-codes07**
 GitHub: [@vinayak-codes07](https://github.com/vinayak-codes07)
-
----
-
-## 📄 License
-
-This project is for educational purposes. Add a license of your choice (for example MIT) before publishing.
