@@ -6,6 +6,10 @@
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 ![Build](https://img.shields.io/badge/build-Maven-C71A36?logo=apachemaven&logoColor=white)
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-0B0D0E?logo=railway&logoColor=white)](https://grocery-product-management-system-production.up.railway.app/)
+ 
+**🔗 Live demo: https://grocery-product-management-system-production.up.railway.app/**
+
 A full-stack web application for managing grocery inventory. It provides a REST API built with **Spring Boot** and **Spring Data JPA**, and a responsive single-page frontend built with **HTML, Bootstrap 5 and vanilla JavaScript**.
 
 Store staff can add, edit and delete products, spot low-stock items at a glance, and run quick reports by price, category and stock level.
