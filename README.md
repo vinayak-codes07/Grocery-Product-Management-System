@@ -117,7 +117,7 @@ Each screenshot shows a live feature of the running application, the requirement
 
 ### 4. Edit Product modal
 
-![Edit Product modal with existing values filled in](/src/docs/screenshots/Edit%20Product%20modal.png)
+![Edit Product modal with existing values filled in](/src/docs/screenshots/validation-errors.png)
 
 **What it shows:** The **Edit Product #10** dialog for Kashmiri Apple 1kg (category Fruits, price 220, quantity 0), filled with the product's current values.
 
