@@ -37,7 +37,9 @@
                 <div class="col-md-4">
                     <label for="categoryFilter" class="form-label">Category</label>
                     <div class="input-group">
-                        <input type="text" class="form-control" id="categoryFilter" autocomplete="off" placeholder="e.g. Dairy">
+                        <select class="form-select" id="categoryFilter">
+                            <option value="">Select category</option>
+                        </select>
                         <button class="btn btn-outline-success" id="btnCategoryReport">Filter</button>
                     </div>
                 </div>
@@ -109,14 +111,21 @@
                 <div id="formError" class="alert alert-danger d-none"></div>
 
                 <div class="mb-3">
+                    <label for="productIdDisplay" class="form-label">Product ID</label>
+                    <input type="text" class="form-control" id="productIdDisplay" value="Auto-generated" readonly disabled>
+                </div>
+
+                <div class="mb-3">
                     <label for="productName" class="form-label">Product Name</label>
                     <input type="text" class="form-control" id="productName" maxlength="120" required>
                     <div class="invalid-feedback">Product name is required.</div>
                 </div>
                 <div class="mb-3">
                     <label for="category" class="form-label">Category</label>
-                    <input type="text" class="form-control" id="category" autocomplete="off" maxlength="60" required>
-                    <div class="invalid-feedback">Category is required.</div>
+                    <select class="form-select" id="category" required>
+                        <option value="">Select a category</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a category.</div>
                 </div>
                 <div class="row">
                     <div class="col-6 mb-3">
