@@ -5,9 +5,8 @@
 ![Spring Data JPA](https://img.shields.io/badge/Spring%20Data-JPA-6DB33F)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 ![Build](https://img.shields.io/badge/build-Maven-C71A36?logo=apachemaven&logoColor=white)
-
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-0B0D0E?logo=railway&logoColor=white)](https://grocery-product-management-system-production.up.railway.app/)
- 
+
 **🔗 Live demo: https://grocery-product-management-system-production.up.railway.app/**
 
 A full-stack web application for managing grocery inventory. It provides a REST API built with **Spring Boot** and **Spring Data JPA**, and a responsive single-page frontend built with **HTML, Bootstrap 5 and vanilla JavaScript**.
@@ -18,11 +17,13 @@ Store staff can add, edit and delete products, spot low-stock items at a glance,
 
 ## 📑 Table of Contents
 - [Features](#-features)
+- [Live Demo](#-live-demo)
 - [Screenshots](#-screenshots)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
 - [Configuration](#-configuration)
+- [Deployment on Railway](#-deployment-on-railway)
 - [REST API](#-rest-api)
 - [Validation & Business Rules](#-validation--business-rules)
 - [Error Handling](#-error-handling)
@@ -46,6 +47,22 @@ Store staff can add, edit and delete products, spot low-stock items at a glance,
 - **Consistent JSON error responses** with field-level messages
 - **Zero-setup database**: in-memory H2 with sample data, and an optional MySQL configuration
 - Add/Edit **modal form**, delete confirmation, and dismissible alerts
+
+---
+
+## 🌐 Live Demo
+
+The application is deployed on **Railway** and open to everyone:
+
+| What | Link |
+|------|------|
+| Web application | [https://grocery-product-management-system-production.up.railway.app/](https://grocery-product-management-system-production.up.railway.app/) |
+| All products (JSON) | [https://grocery-product-management-system-production.up.railway.app/api/v1/products](https://grocery-product-management-system-production.up.railway.app/api/v1/products) |
+| Top 3 by stock | [https://grocery-product-management-system-production.up.railway.app/api/v1/products/reports/top-stock?limit=3](https://grocery-product-management-system-production.up.railway.app/api/v1/products/reports/top-stock?limit=3) |
+| Dairy products | [https://grocery-product-management-system-production.up.railway.app/api/v1/products/reports/category?category=dairy](https://grocery-product-management-system-production.up.railway.app/api/v1/products/reports/category?category=dairy) |
+| Price 200 or more | [https://grocery-product-management-system-production.up.railway.app/api/v1/products/reports/price?minPrice=200](https://grocery-product-management-system-production.up.railway.app/api/v1/products/reports/price?minPrice=200) |
+
+> The first request may be slow if the service was idle and is waking up.
 
 ---
 
@@ -80,7 +97,7 @@ Each screenshot shows a live feature of the running application, the requirement
 
 **How it is built:**
 - **Modal:** a Bootstrap modal (`#productModal`) in `index.html`, opened with `new bootstrap.Modal(...).show()` when **+ Add Product** is clicked. `resetForm()` clears the fields and the hidden `productId`, so the form works as *Add*.
-- **Layout:** Product Name and Category are full-width inputs. Price and Quantity sit side by side using `row` and `col-6`. Category has suggestions from a `<datalist>` filled with the existing categories.
+- **Layout:** Product Name and Category are full-width inputs. Price and Quantity sit side by side using `row` and `col-6`. Category is a plain text box that you type in yourself (browser autocomplete is turned off with `autocomplete="off"`).
 - **Client-side rules:** `price` has `min="0.01" step="0.01"` and `quantity` has `min="0" step="1"`, both `required`. `app.js` re-checks them with `setCustomValidity` and Bootstrap's `was-validated` styling.
 - **Save:** the form submit builds a JSON payload and sends `POST /api/v1/products`. `ProductController.create` checks it with `@Valid`, `ProductService.createProduct` applies the price and quantity rules, and the response is `201 Created` with a `Location` header. The modal then closes, a success alert appears and the table reloads.
 
@@ -175,8 +192,8 @@ grocery-product-management
 
 ### Run from the command line
 ```bash
-git clone https://github.com/vinayak-codes07/grocery-product-management.git
-cd grocery-product-management
+git clone https://github.com/vinayak-codes07/Grocery-Product-Management-System.git
+cd Grocery-Product-Management-System/grocery-product-management
 mvn spring-boot:run
 ```
 
@@ -341,7 +358,7 @@ Example (400):
 The UI is served from `src/main/resources/static` at the root URL.
 
 - **Navbar** with an **Add Product** button that opens the modal form
-- **Reports & Filters** panel with inputs and buttons for Min Price, Category (with suggestions from existing categories) and Top Stock limit, plus a sort dropdown and a reset button
+- **Reports & Filters** panel with inputs and buttons for Min Price, Category (typed manually) and Top Stock limit, plus a sort dropdown and a reset button
 - **Product table** with Edit and Delete buttons per row
   - 🟡 **Low stock** badge when quantity is below the threshold
   - 🔴 **Out of stock** badge when quantity is 0
@@ -350,6 +367,41 @@ The UI is served from `src/main/resources/static` at the root URL.
 - All product text is HTML-escaped before rendering
 
 > Bootstrap is loaded from the jsDelivr CDN, so the browser needs internet access.
+
+---
+
+## 🚂 Deployment on Railway
+
+Live URL: **https://grocery-product-management-system-production.up.railway.app/**
+
+### Deploy your own copy
+1. Push the project to GitHub.
+2. On [railway.com](https://railway.com) choose **New Project → Deploy from GitHub repo** and select this repository.
+3. Because the Maven project sits in the `grocery-product-management` folder, set the service **Root Directory** to `grocery-product-management` (Settings → Source).
+4. Railway builds the Maven project and starts the Spring Boot application.
+5. Under **Settings → Networking**, click **Generate Domain** to get a public URL.
+
+### Port
+Railway provides the port in the `PORT` environment variable. Use this line in `application.properties` so the app listens on it (it falls back to 8080 on your own computer):
+
+```properties
+server.port=${PORT:8080}
+```
+
+### Database on Railway
+- With the default H2 database, data is stored in memory, so it **resets every time the service restarts or redeploys**.
+- For data that persists, add a **MySQL** database to the Railway project and set these variables on the application service. Spring Boot reads them in place of the values in `application.properties`:
+
+```
+SPRING_DATASOURCE_URL=jdbc:mysql://${{MySQL.MYSQLHOST}}:${{MySQL.MYSQLPORT}}/${{MySQL.MYSQLDATABASE}}
+SPRING_DATASOURCE_USERNAME=${{MySQL.MYSQLUSER}}
+SPRING_DATASOURCE_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+SPRING_DATASOURCE_DRIVER_CLASS_NAME=com.mysql.cj.jdbc.Driver
+SPRING_JPA_HIBERNATE_DDL_AUTO=update
+```
+
+- After the first successful start, also set `SPRING_SQL_INIT_MODE=never` so the sample data in `data.sql` is not inserted again on every restart.
+- Never commit real passwords to GitHub. Keep them in Railway variables.
 
 ---
 
@@ -379,3 +431,9 @@ mvn test
 
 **vinayak-codes07**
 GitHub: [@vinayak-codes07](https://github.com/vinayak-codes07)
+
+---
+
+## 📄 License
+
+This project is for educational purposes. Add a license of your choice (for example MIT) before publishing.
