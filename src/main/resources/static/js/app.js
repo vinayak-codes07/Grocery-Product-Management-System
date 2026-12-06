@@ -86,44 +86,42 @@
         lowBadge.textContent = `${lowCount} low stock`;
     }
 
-    function updateCategoryList(products) {
-        const categories = [...new Set(products.map((p) => p.category))].sort((a, b) => a.localeCompare(b));
-        $('categoryList').innerHTML = categories.map((c) => `<option value="${escapeHtml(c)}"></option>`).join('');
-    }
-
     // ---- Data loading ----------------------------------------------------
     async function loadCurrentView() {
         try {
             let url = API;
             let label = 'All products';
             switch (currentView.type) {
-                case 'price':
-                    url = `${API}/reports/price?minPrice=${encodeURIComponent(currentView.value)}`;
+                case 'price': {
+                    const params = new URLSearchParams({ minPrice: currentView.value });
+                    url = `${API}/reports/price?${params}`;
                     label = `Price ≥ ${money.format(currentView.value)}`;
                     break;
-                case 'category':
-                    url = `${API}/reports/category?category=${encodeURIComponent(currentView.value)}`;
+                }
+                case 'category': {
+                    const params = new URLSearchParams({ category: currentView.value });
+                    url = `${API}/reports/category?${params}`;
                     label = `Category: ${currentView.value}`;
                     break;
-                case 'top':
-                    url = `${API}/reports/top-stock?limit=${encodeURIComponent(currentView.value)}`;
+                }
+                case 'top': {
+                    const params = new URLSearchParams({ limit: currentView.value });
+                    url = `${API}/reports/top-stock?${params}`;
                     label = `Top ${currentView.value} by stock`;
                     break;
-                default:
-                    url = `${API}?sort=${encodeURIComponent($('sortSelect').value)}`;
+                }
+                default: {
+                    const params = new URLSearchParams({ sort: $('sortSelect').value });
+                    url = `${API}?${params}`;
+                }
             }
             const products = await request(url);
             $('viewLabel').textContent = label;
             renderTable(products);
-            refreshCategories();
         } catch (e) {
             tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-danger py-4">Could not load products.</td></tr>';
             showAlert(e.message, 'danger');
         }
-    }
-
-    async function refreshCategories() {
-        try { updateCategoryList(await request(API)); } catch (e) { /* non-critical */ }
     }
 
     // ---- Reports ---------------------------------------------------------
