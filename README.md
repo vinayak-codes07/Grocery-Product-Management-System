@@ -72,7 +72,7 @@ Each screenshot shows a live feature of the running application, the requirement
 
 ### 1. Product list with stock badges
 
-![Product list with low-stock and out-of-stock badges](/grocery-product-management/src/docs/screenshots/product-list.png)
+![Product list with low-stock and out-of-stock badges](/src/docs/screenshots/product-list.png)
 
 **What it shows:** The main page with all 14 products sorted by *Lowest stock first*. Kashmiri Apple (quantity 0) has a red **Out of stock** badge on a pink row. Onion (5), Whole Wheat Atta (6), Paneer (8) and Orange Juice (9) have yellow **Low stock** badges on cream rows. The summary line reads **14 items** and **5 low stock**.
 
@@ -89,7 +89,7 @@ Each screenshot shows a live feature of the running application, the requirement
 
 ### 2. Add Product modal
 
-![Add Product modal](/grocery-product-management/src/docs/screenshots/add-product-modal.png)
+![Add Product modal](/src/docs/screenshots/add-product-modal.png)
 
 **What it shows:** The **Add Product** dialog opened over the dimmed page, with empty fields for Product Name, Category, Price and Quantity, and **Cancel** and **Save** buttons.
 
@@ -103,7 +103,7 @@ Each screenshot shows a live feature of the running application, the requirement
 
 ### 3. Sorting by quantity (high to low)
 
-![Product list sorted by quantity from high to low](/grocery-product-management/src/docs/screenshots/reports.png)
+![Product list sorted by quantity from high to low](/src/docs/screenshots/reports.png)
 
 **What it shows:** The list sorted by *Quantity (high → low)*: Full Cream Milk (120), Tomato (75), Sunflower Oil (64), Toor Dal (55), Tea Powder (47), Basmati Rice (40), Banana (30) and Salted Butter (22). Every row has a green **In stock** badge because each quantity is 10 or more. The report controls (Min Price, Category and Top Stock with limit 3) are visible above the table.
 
@@ -117,7 +117,7 @@ Each screenshot shows a live feature of the running application, the requirement
 
 ### 4. Edit Product modal
 
-![Edit Product modal with existing values filled in](/grocery-product-management/src/docs/screenshots/Edit%20Product%20modal.png)
+![Edit Product modal with existing values filled in](/src/docs/screenshots/Edit%20Product%20modal.png)
 
 **What it shows:** The **Edit Product #10** dialog for Kashmiri Apple 1kg (category Fruits, price 220, quantity 0), filled with the product's current values.
 
