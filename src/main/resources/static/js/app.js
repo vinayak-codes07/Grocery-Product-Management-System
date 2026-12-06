@@ -138,7 +138,7 @@
     $('btnCategoryReport').addEventListener('click', () => {
         const value = $('categoryFilter').value.trim();
         if (!value) {
-            showAlert('Enter a category to filter by.', 'warning');
+            showAlert('Select a category to filter by.', 'warning');
             return;
         }
         currentView = { type: 'category', value };
@@ -173,6 +173,19 @@
         form.classList.remove('was-validated');
         formError.classList.add('d-none');
         $('productId').value = '';
+        $('productIdDisplay').value = 'Auto-generated';
+    }
+
+    // ---- Category dropdowns (fixed list from the server) ------------------
+    async function loadCategories() {
+        try {
+            const categories = await request(`${API}/categories`);
+            ['categoryFilter', 'category'].forEach((id) => {
+                categories.forEach((c) => $(id).add(new Option(c, c)));
+            });
+        } catch (e) {
+            showAlert('Could not load the category list.', 'danger');
+        }
     }
 
     $('btnAdd').addEventListener('click', () => {
@@ -193,6 +206,10 @@
                 $('productModalLabel').textContent = `Edit Product #${p.productId}`;
                 $('productId').value = p.productId;
                 $('productName').value = p.productName;
+                $('productIdDisplay').value = p.productId;
+                if (![...$('category').options].some((o) => o.value === p.category)) {
+                    $('category').add(new Option(p.category, p.category));
+                }
                 $('category').value = p.category;
                 $('price').value = p.price;
                 $('quantity').value = p.quantity;
@@ -273,5 +290,6 @@
     });
 
     // ---- Init ------------------------------------------------------------
+    loadCategories();
     loadCurrentView();
 })();
